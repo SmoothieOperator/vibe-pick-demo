@@ -20,42 +20,35 @@
   const B = 3000;
   const DAY = 864e5;
 
-  const ICONS = {
-    balloon: '<path d="M12 3c3.6 0 6 2.7 6 6.2 0 3.9-3.1 7-6 7s-6-3.1-6-7C6 5.7 8.4 3 12 3z"/><path d="M11 16.2l-.8 1.6h3.6l-.8-1.6"/><path d="M12 17.8c0 1.6-1.6 1.8-1.6 3.2"/><path d="M9.2 7.6c.5-1 1.4-1.6 2.5-1.8"/>',
-    euro: '<circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8a4.1 4.1 0 1 0 0 6.4"/><path d="M7.6 10.8h5.6M7.6 13.2h5.6"/>',
-    pad: '<path d="M7.5 8.5h9a4 4 0 0 1 3.9 4.9l-.8 3.5a2 2 0 0 1-3.4.9L14 15.5h-4l-2.2 2.3a2 2 0 0 1-3.4-.9l-.8-3.5a4 4 0 0 1 3.9-4.9z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.6" r=".6"/><circle cx="17" cy="13.2" r=".6"/>',
-    branch: '<path d="M5.5 18.5C9 15 13.5 10.5 18.5 5.5"/><ellipse cx="8.2" cy="13.6" rx="2.7" ry="1.15" transform="rotate(-20 8.2 13.6)"/><ellipse cx="10.6" cy="17.4" rx="2.7" ry="1.15" transform="rotate(-70 10.6 17.4)"/><ellipse cx="11.6" cy="10.2" rx="2.7" ry="1.15" transform="rotate(-20 11.6 10.2)"/><ellipse cx="14" cy="14" rx="2.7" ry="1.15" transform="rotate(-70 14 14)"/><ellipse cx="15" cy="6.8" rx="2.4" ry="1.05" transform="rotate(-20 15 6.8)"/><ellipse cx="17.4" cy="10.6" rx="2.4" ry="1.05" transform="rotate(-70 17.4 10.6)"/>',
-    ball: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l3.3 2.4-1.3 3.9h-4L8.7 10z"/><path d="M12 7.6V3.5M15.3 10l3.9-1.2M14 13.9l2.4 3.4M10 13.9l-2.4 3.4M8.7 10L4.8 8.8"/>',
-  };
 
   // The questions, as an editor would set them up. p = readers' current chance of "Igen".
   const MARKETS = [
     {
-      id: "ai", icon: "balloon", q: "Kidurran az AI-lufi 2027-ben?",
+      id: "ai", img: "img/ai.jpg", pos: "50% 50%", q: "Kidurran az AI-lufi 2027-ben?",
       end: "2027-12-31T23:59:59", early: true, p: 0.31, votes: 50218, opened: "2026-06-02",
       rule: "Igen, ha 2027. december 31-ig a Nasdaq-100 index legalább 30%-ot esik a csúcsáról, vagy a vezető AI-cégek (Nvidia, Microsoft, Alphabet, Meta) együttes piaci értéke harmadával csökken. Ha ez korábban bekövetkezik, a kérdés akkor lezárul.",
       drift: 0.10,
     },
     {
-      id: "eur", icon: "euro", q: "Lesz 400 forintos euró 2027-ben?",
+      id: "eur", img: "img/eur.jpg", pos: "88% 40%", q: "Lesz 400 forintos euró 2027-ben?",
       end: "2027-12-31T23:59:59", early: true, p: 0.19, votes: 41377, opened: "2026-07-14",
       rule: "Igen, ha az MNB hivatalos EUR/HUF árfolyama 2027. december 31-ig bármelyik napon eléri vagy meghaladja a 400 forintot. Ha ez korábban bekövetkezik, a kérdés akkor lezárul.",
       drift: -0.06,
     },
     {
-      id: "gta", icon: "pad", q: "Eléri a GTA VI a 10 milliárd dolláros bevételt az év végéig?",
-      end: "2026-12-31T23:59:59", early: false, p: 0.14, votes: 36904, opened: "2026-09-01",
+      id: "gta", img: "img/gta.png", pos: "50% 30%", q: "Eléri a GTA VI a 10 milliárd dolláros bevételt az év végéig?",
+      end: "2026-12-31T23:59:59", early: true, p: 0.14, votes: 36904, opened: "2026-09-01",
       rule: "Igen, ha a kiadó Take-Two hivatalos közlése vagy elismert iparági adat szerint a GTA VI bevétele 2026. december 31-ig eléri a 10 milliárd dollárt.",
       drift: -0.12,
     },
     {
-      id: "ua", icon: "branch", q: "Lesz orosz–ukrán tűzszünet 2027 végéig?",
+      id: "ua", img: "img/ua.jpg", pos: "62% 25%", q: "Lesz orosz–ukrán tűzszünet 2027 végéig?",
       end: "2027-12-31T23:59:59", early: true, p: 0.42, votes: 47652, opened: "2026-05-20",
       rule: "Igen, ha 2027. december 31-ig Oroszország és Ukrajna hivatalosan tűzszünetet köt, és az legalább 30 napig érvényben marad. Ha ez korábban bekövetkezik, a kérdés akkor lezárul.",
       drift: 0.07,
     },
     {
-      id: "lfc", icon: "ball", q: "Megnyeri a Liverpool Szoboszlai Dominikkal a 2026/27-es Premier League-et?",
+      id: "lfc", img: "img/lfc.jpg", pos: "50% 6%", q: "Megnyeri a Liverpool Szoboszlai Dominikkal a 2026/27-es Premier League-et?",
       end: "2027-05-30T23:59:59", early: false, p: 0.24, votes: 33481, opened: "2026-08-10",
       rule: "Igen, ha a Liverpool megnyeri a 2026/27-es Premier League-szezont, és Szoboszlai Dominik a szezon végén a keret tagja.",
       drift: -0.05,
@@ -149,6 +142,20 @@
     const hms = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     return d > 0 ? `${fmt(d)} nap ${hms}` : hms;
   }
+  /** "2,9-es szorzó": the suffix follows the last digit read out (kilenc -> kilences). */
+  function multiplier(x) {
+    const r = Math.round(x * 10) / 10;
+    const text = Number.isInteger(r) ? String(r) : fmt(r, 1);
+    const ONES = { 1: "es", 2: "es", 3: "as", 4: "es", 5: "ös", 6: "os", 7: "es", 8: "as", 9: "es" };
+    const TENS = { 1: "es", 2: "as", 3: "as", 4: "es", 5: "es", 6: "as", 7: "es", 8: "as", 9: "es" };
+    const digits = text.replace(",", "");
+    const last = Number(digits[digits.length - 1]);
+    let suffix;
+    if (last !== 0) suffix = ONES[last];
+    else if (Number.isInteger(r) && r % 100 === 0) suffix = "as";
+    else suffix = TENS[Number(digits[digits.length - 2])] || "es";
+    return `${text}-${suffix} szorzó`;
+  }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   // ---- chart ---------------------------------------------------------------
@@ -185,26 +192,22 @@
     const noBack = sharesFor(s, "n", amt);
     const dl = weekDelta(mk) * 100;
     const dCls = Math.abs(dl) < 0.05 ? "flat" : dl > 0 ? "up" : "down";
-    const dTxt = `${dl > 0 ? "▲" : dl < 0 ? "▼" : "•"} ${fmt(Math.abs(dl), 1)} pont / 7 nap`;
+    const dTxt = dl > 0 ? "▲" : dl < 0 ? "▼" : "";
     const custom = !AMOUNTS.includes(amt);
     const m = s.mine;
-    const mine = m.spent > 0
-      ? `<div class="vp-mine">A tipped: <b>${fmt(m.spent)} kredit</b> ${m.y && m.n ? "(Igen és Nem)" : m.y ? "az Igenre" : "a Nemre"} · most ér ${fmt(valueOf(s, "y", m.y) + valueOf(s, "n", m.n))} · ha bejön: <b>${fmt(m.y || m.n)}</b>${m.y && m.n ? " / " + fmt(m.n) : ""}</div>`
-      : "";
+    const voted = m.spent > 0 ? (m.y > 0 ? "Igen" : "Nem") : null;
     return `
       <div class="vp-card" data-id="${mk.id}">
         <div class="vp-top">
-          <span class="vp-icon"><svg viewBox="0 0 24 24">${ICONS[mk.icon]}</svg></span>
-          <span class="vp-clock">Lezárul: <b data-clock="${mk.end}">${countdown(mk.end)}</b><br>${dateHu(mk.end)}${mk.early ? " vagy korábban" : ""}</span>
-          <button type="button" class="vp-help" aria-label="Hogyan működik?" aria-expanded="false" data-help>?</button>
+          <img class="vp-pic" src="${mk.img}" alt="" style="object-position:${mk.pos}">
+          <span class="vp-clock">Lezárul: <b data-clock="${mk.end}">${countdown(mk.end)}</b><br>${mk.early ? "legkésőbb " : ""}${dateHu(mk.end)}</span>
         </div>
         <h3 class="vp-q">${esc(mk.q)}</h3>
         <div>
           <div class="vp-chart">
             <div class="vp-now">
-              <div class="vp-now-pct">${pct(p)}</div>
+              <div class="vp-now-pct">${pct(p)}<span class="vp-delta ${dCls}" title="Az elmúlt héthez képest">${dTxt}</span></div>
               <div class="vp-now-lbl">esély az Igenre</div>
-              <div class="vp-delta ${dCls}">${dTxt}</div>
             </div>
             <div>${spark(mk)}<div class="vp-axis"><span>${shortDate(mk.opened)}</span><span>ma</span></div></div>
           </div>
@@ -213,14 +216,15 @@
           <div class="vp-stats"><span>${fmt(s.votes)} tipp</span><span>Igen ${pct(p)} · Nem ${pct(1 - p)}</span></div>
           <div class="vp-bar" style="margin-top:6px"><i style="width:${(p * 100).toFixed(1)}%"></i></div>
         </div>
+        ${voted ? `<div class="vp-voted">Már tippeltél: <b>${voted}</b> · ${fmt(m.spent)} kredit<br><span>Ha bejön, ${fmt(m.y || m.n)} kreditet kapsz</span></div>` : `
         <div class="vp-answers">
-          <button type="button" class="vp-ans yes" data-side="y" aria-label="${amt} kredit tipp: Igen">
-            <span class="vp-ans-name"><span>Igen</span><span class="vp-x-mult">×${fmt(yesBack / amt, 2)}</span></span>
-            <span class="vp-ans-pay">${fmt(amt)} → ${fmt(yesBack)} kredit</span>
+          <button type="button" class="vp-ans" data-side="y" aria-label="${amt} kredit tipp: Igen">
+            <span class="vp-ans-name">Igen</span>
+            <span class="vp-ans-pay">${multiplier(yesBack / amt)}</span>
           </button>
           <button type="button" class="vp-ans" data-side="n" aria-label="${amt} kredit tipp: Nem">
-            <span class="vp-ans-name"><span>Nem</span><span class="vp-x-mult">×${fmt(noBack / amt, 2)}</span></span>
-            <span class="vp-ans-pay">${fmt(amt)} → ${fmt(noBack)} kredit</span>
+            <span class="vp-ans-name">Nem</span>
+            <span class="vp-ans-pay">${multiplier(noBack / amt)}</span>
           </button>
         </div>
         <div class="vp-amounts">
@@ -229,8 +233,7 @@
           ${custom
             ? `<input class="vp-custom" type="number" inputmode="numeric" min="1" max="${state.balance}" value="${amt}" aria-label="Egyéni összeg" data-custom>`
             : `<button type="button" class="vp-chip" data-amount="custom" aria-pressed="false">Egyéni</button>`}
-        </div>
-        ${mine}
+        </div>`}
       </div>`;
   }
 
@@ -267,6 +270,7 @@
   function tip(id, side) {
     const amt = Math.floor(state.amount);
     if (!(amt > 0)) return;
+    if (state.markets[id].mine.spent > 0) return; // one tip per question
     if (amt > state.balance) {
       flash(id, `Nincs ennyi kredited (${fmt(state.balance)} van).`);
       return;
@@ -281,7 +285,7 @@
     state.balance -= amt;
     save();
     toasts[id] = {
-      text: `${fmt(amt)} kredit az ${side === "y" ? "Igenre" : "Nemre"} · ha bejön, ${fmt(shares)} kreditet kapsz`,
+      text: `Tipp rögzítve: ${side === "y" ? "Igen" : "Nem"}, ${fmt(amt)} kredit`,
       undo: { side, shares, amt },
     };
     clearTimeout(toasts[id].timer);
@@ -323,29 +327,20 @@
     showToast(id, text);
   }
 
-  // ---- help layer -----------------------------------------------------------------
-  function openHelp(card, btn) {
-    if (card.querySelector(".vp-layer")) return;
-    const id = card.dataset.id;
-    const mk = MARKETS.find((m) => m.id === id);
-    const layer = document.createElement("div");
-    layer.className = "vp-layer";
-    layer.innerHTML = `
-      <button type="button" class="vp-x" aria-label="Bezárás" data-help-close>×</button>
-      <h3>Hogyan működik?</h3>
-      <ol>
-        <li>Regisztrációkor 1000 kreditet kapsz. A kredit nem pénz: nem vásárolható és nem váltható be.</li>
-        <li>Egy koppintás az Igenre vagy a Nemre egy tipp a kiválasztott összeggel (alapból 10).</li>
-        <li>Az esély az olvasók tippjeiből adódik, és minden tippel mozdul. Ami kevésbé várható, az többet hoz, ha bejön.</li>
-        <li>Ha bejön, a gombon látható kreditet kapod meg.</li>
-      </ol>
-      <small><b style="color:#fcf07f;font-weight:500">Mikor Igen?</b> ${esc(mk.rule)}</small>`;
-    card.appendChild(layer);
-    btn.setAttribute("aria-expanded", "true");
-  }
-  function closeHelp(card) {
-    card.querySelector(".vp-layer")?.remove();
-    card.querySelector("[data-help]")?.setAttribute("aria-expanded", "false");
+  // ---- help, next to the title ---------------------------------------------------
+  const helpBtn = document.querySelector("[data-help]");
+  const helpPop = document.getElementById("vp-help");
+  const setHelp = (open) => {
+    helpPop.hidden = !open;
+    helpBtn.setAttribute("aria-expanded", String(open));
+  };
+  helpBtn.addEventListener("click", (e) => { e.stopPropagation(); setHelp(helpPop.hidden); });
+  helpPop.addEventListener("click", (e) => { if (e.target.closest("[data-help-close]")) setHelp(false); e.stopPropagation(); });
+  document.addEventListener("click", () => setHelp(false));
+  if (window.matchMedia("(hover: hover)").matches) {
+    const wrap = helpBtn.closest(".vp-help-wrap");
+    wrap.addEventListener("mouseenter", () => setHelp(true));
+    wrap.addEventListener("mouseleave", () => setHelp(false));
   }
 
   // ---- events ------------------------------------------------------------------------
@@ -354,11 +349,6 @@
     const t = e.target;
     if (t.closest("[data-open-all]")) return openAll();
     if (!card) return;
-    if (t.closest("[data-help]")) {
-      card.querySelector(".vp-layer") ? closeHelp(card) : openHelp(card, t.closest("[data-help]"));
-      return;
-    }
-    if (t.closest("[data-help-close]")) return closeHelp(card);
     if (t.closest("[data-undo]")) return undo(card.dataset.id);
     const ans = t.closest("[data-side]");
     if (ans) return tip(card.dataset.id, ans.dataset.side);
@@ -377,15 +367,6 @@
         renderAllCards();
       }
     }
-  });
-  // Hover opens the help on a desktop; a tap toggles it everywhere.
-  track.addEventListener("mouseover", (e) => {
-    const btn = e.target.closest("[data-help]");
-    if (!btn || !window.matchMedia("(hover: hover)").matches) return;
-    const card = btn.closest(".vp-card");
-    if (card.querySelector(".vp-layer")) return;
-    openHelp(card, btn);
-    card.addEventListener("mouseleave", () => closeHelp(card), { once: true });
   });
   track.addEventListener("change", (e) => {
     if (!e.target.matches("[data-custom]")) return;
@@ -426,7 +407,7 @@
           `<br>Rátettél ${fmt(m.spent)} kreditet · most ér ${fmt(valueOf(s, "y", m.y) + valueOf(s, "n", m.n))}`
         : `<span class="none">Erre még nem tippeltél.</span>`;
       return `<li class="vp-row">
-        <span class="vp-icon"><svg viewBox="0 0 24 24">${ICONS[mk.icon]}</svg></span>
+        <img class="vp-pic" src="${mk.img}" alt="" style="object-position:${mk.pos}">
         <div>
           <h3>${esc(mk.q)}</h3>
           <div class="vp-row-meta">Igen <b>${pct(p)}</b> · Nem <b>${pct(1 - p)}</b> · ${fmt(s.votes)} tipp · lezárul: <b data-clock="${mk.end}">${countdown(mk.end)}</b></div>
@@ -477,7 +458,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!sheet.hidden) closeAll();
-      track.querySelectorAll(".vp-card").forEach(closeHelp);
+      setHelp(false);
     }
   });
 
@@ -498,7 +479,7 @@
     s[side] += sharesFor(s, side, credits);
     s.votes += 1 + Math.floor(Math.random() * 3);
     save();
-    if (!toasts[mk.id] && !track.querySelector(`.vp-card[data-id="${mk.id}"] .vp-layer`) && document.activeElement?.matches?.("[data-custom]") !== true) renderCard(mk.id);
+    if (!toasts[mk.id] && document.activeElement?.matches?.("[data-custom]") !== true) renderCard(mk.id);
     total();
     setTimeout(liveTick, 4000 + Math.random() * 7000);
   }

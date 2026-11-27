@@ -13,7 +13,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/fonts/HankenGrotesk-latin-ext-ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CxCis4UvI.woff2) format('woff2');
+  src: url(assets/fonts/HankenGrotesk-latin-ext-font?kit=ieVd2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Y46ti9FeTyLsmLx0FN8JQxh47n9VPqhQ&skey=5b527bd9249b78de&v=v12) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -21,7 +21,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/fonts/HankenGrotesk-latin-ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2) format('woff2');
+  src: url(assets/fonts/HankenGrotesk-latin-font?kit=ieVd2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Y46ti9FeTyLsmLx0FN8Joxh47n9VM&skey=5b527bd9249b78de&v=v12) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -29,7 +29,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/fonts/HankenGrotesk-latin-ext-ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CxCis4UvI.woff2) format('woff2');
+  src: url(assets/fonts/HankenGrotesk-latin-ext-font?kit=ieVd2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Y46ti9FeTyLsmLx0FN8JQxh47n9VPqhQ&skey=5b527bd9249b78de&v=v12) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -37,7 +37,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/fonts/HankenGrotesk-latin-ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2) format('woff2');
+  src: url(assets/fonts/HankenGrotesk-latin-font?kit=ieVd2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Y46ti9FeTyLsmLx0FN8Joxh47n9VM&skey=5b527bd9249b78de&v=v12) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }@font-face{font-family:fontBody Fallback;src:local(Arial);ascent-override:90.26%;descent-override:23.4%;line-gap-override:0.0%;size-adjust:106.84%}.djz9pW_className{font-family:fontBody,fontBody Fallback;font-style:normal;font-weight:400}.djz9pW_variable{--font-gd-unio:"fontBody", "fontBody Fallback"}
 @font-face {
@@ -66,7 +66,22 @@
 <section id="vibe-pick" aria-labelledby="vp-title" class="min-w-0 vp-section">
   <div class="mb-[25px] flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:mb-4">
     <div class="min-w-0">
-      <h2 id="vp-title" class="text-display text-text dark:text-neutral-100">Postnews Vibe Pick</h2>
+      <div class="vp-title-row">
+        <h2 id="vp-title" class="text-display text-text dark:text-neutral-100">Postnews Vibe Pick</h2>
+        <span class="vp-help-wrap">
+          <button type="button" class="vp-help" aria-label="Hogyan működik?" aria-expanded="false" aria-controls="vp-help" data-help>?</button>
+          <div id="vp-help" class="vp-pop" role="dialog" aria-label="Hogyan működik?" hidden>
+            <button type="button" class="vp-x" aria-label="Bezárás" data-help-close>×</button>
+            <h3>Hogyan működik?</h3>
+            <ol>
+              <li>Regisztrációkor 1000 kreditet kapsz. A kredit nem pénz: nem vásárolható és nem váltható be.</li>
+              <li>Kérdésenként egyszer tippelhetsz: egy koppintás az Igenre vagy a Nemre, a kiválasztott összeggel (alapból 10 kredit).</li>
+              <li>Az esély az olvasók tippjeiből adódik, és minden tippel mozdul. A szorzó azt mutatja, hányszorosát kapod vissza, ha bejön: ami kevésbé várható, az többet hoz.</li>
+              <li>A kérdés a megadott napon zárul le – vagy korábban, ha addig egyértelműen eldől. Hogy pontosan mikor számít Igennek, az összes kérdés listájában látod.</li>
+            </ol>
+          </div>
+        </span>
+      </div>
       <p class="vp-sub">Mit gondolnak az olvasók? <span id="vp-total">50 218</span> olvasó tippel</p>
     </div>
     <div class="flex shrink-0 items-center gap-3">
@@ -95,6 +110,7 @@
     </div>
     <div id="vp-summary" class="vp-summary"></div>
     <ol id="vp-list" class="vp-list"></ol>
+    <p class="vp-foot">Képek (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener">BalticServers.com</a>, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Euro_Series_Banknotes_(2019).jpg" target="_blank" rel="noopener">PawełMM</a>, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_VI_trailer_1_date.png" target="_blank" rel="noopener">Rockstar Games</a>, közkincs · <a href="https://commons.wikimedia.org/wiki/File:Waving_the_Ukrainian_flag.jpg" target="_blank" rel="noopener">Vladimir Yaitskiy</a>, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Dominik_Szoboszlai_06042025_(1).jpg" target="_blank" rel="noopener">Timmy96</a>, CC0</p>
     <p class="vp-foot">Demó: a kreditek, a tippek és a számok kitaláltak, és csak ebben a böngészőben tárolódnak.
       <button type="button" class="vp-reset" data-reset>Demó visszaállítása</button></p>
   </div>
