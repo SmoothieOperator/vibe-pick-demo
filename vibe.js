@@ -151,8 +151,7 @@
       <div class="vp-head">
         <img class="vp-pic" src="${mk.img}" alt="" style="object-position:${mk.pos}">
         <h3 class="vp-q">${esc(mk.q)}</h3>
-      </div>
-      <p class="vp-clock" data-clock="${mk.id}">${clockText(mk)}</p>`;
+      </div>`;
     if (!mine) {
       return `<div class="vp-card" data-id="${mk.id}">${head}
         <p class="vp-count">${fmt(votes(mk.id))} szavazat</p>
@@ -166,6 +165,7 @@
     const arrow = dir > 0 ? '<span class="vp-dir up" title="Emelkedett az elmúlt héten">▲</span>'
       : dir < 0 ? '<span class="vp-dir down" title="Csökkent az elmúlt héten">▼</span>' : "";
     return `<div class="vp-card voted" data-id="${mk.id}">${head}
+      <p class="vp-clock" data-clock="${mk.id}">${clockText(mk)}</p>
       <div class="vp-result">
         <div>${spark(mk)}${axis(mk)}</div>
         <div class="vp-chance">${arrow}<b>${pct(share(mk.id))}</b> esély az Igenre</div>
