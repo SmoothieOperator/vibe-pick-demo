@@ -200,9 +200,28 @@
     s[side] += 1;
     s.mine = side;
     save();
-    renderCard(id);
     total();
+    flip(id);
   }
+
+  /** The card turns over: the front's half turn, then the result's. */
+  function flip(id) {
+    const card = track.querySelector(`.vp-card[data-id="${id}"]`);
+    const mk = MARKETS.find((m) => m.id === id);
+    if (!card || !mk || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return renderCard(id);
+    flipping.add(id);
+    card.classList.add("vp-flip-out");
+    card.addEventListener("animationend", () => {
+      const li = card.parentElement;
+      li.innerHTML = cardHtml(mk);
+      const back = li.firstElementChild;
+      back.classList.add("vp-flip-in");
+      back.addEventListener("animationend", () => { back.classList.remove("vp-flip-in"); flipping.delete(id); }, { once: true });
+      const more = track.querySelector(".vp-more-card");
+      if (more) more.parentElement.innerHTML = moreCardHtml();
+    }, { once: true });
+  }
+  const flipping = new Set();
 
   track.addEventListener("click", (e) => {
     if (e.target.closest("[data-open-all]")) return openAll();
@@ -282,7 +301,7 @@
     const n = 1 + Math.floor(Math.random() * 3);
     for (let i = 0; i < n; i++) s[Math.random() < mk.p ? "yes" : "no"] += 1;
     save();
-    renderCard(mk.id);
+    if (!flipping.has(mk.id)) renderCard(mk.id);
     total();
     setTimeout(liveTick, 4000 + Math.random() * 7000);
   }
