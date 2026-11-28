@@ -95,6 +95,31 @@
   const pct = (p) => fmt(Math.round(p * 100)) + "%";
   const MONTHS = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."];
   const dateHu = (t) => { const d = new Date(t); return `${d.getFullYear()}. ${MONTHS[d.getMonth()]} ${d.getDate()}.`; };
+  /** "399 nap 12:21" - days, hours and minutes left. */
+  function countdown(end) {
+    let ms = new Date(end).getTime() - Date.now();
+    if (ms <= 0) return "lezárult";
+    const d = Math.floor(ms / DAY); ms -= d * DAY;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4);
+    return `${d > 0 ? fmt(d) + " nap " : ""}${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  }
+  const clockText = (mk) => `Ekkor zárul: ${mk.early ? "legkésőbb " : ""}${countdown(mk.end)}`;
+  const MONTHS_SHORT = ["jan", "febr", "márc", "ápr", "máj", "jún", "júl", "aug", "szept", "okt", "nov", "dec"];
+  /** Under the chart: when the question opened ("2026 szept"), then each month after it ("okt", "nov"). */
+  function axis(mk) {
+    const from = new Date(mk.opened).getTime();
+    const span = Date.now() - from;
+    const o = new Date(from);
+    const labels = [`<span style="left:0">${o.getFullYear()} ${MONTHS_SHORT[o.getMonth()]}</span>`];
+    const d = new Date(o.getFullYear(), o.getMonth() + 1, 1);
+    for (; d.getTime() < Date.now(); d.setMonth(d.getMonth() + 1)) {
+      const x = (d.getTime() - from) / span;
+      if (x < 0.22 || x > 0.94) continue; // room for the first label, and none against the edge
+      labels.push(`<span style="left:${(x * 100).toFixed(1)}%">${d.getMonth() === 0 ? d.getFullYear() + " " : ""}${MONTHS_SHORT[d.getMonth()]}</span>`);
+    }
+    return `<div class="vp-axis" aria-hidden="true">${labels.join("")}</div>`;
+  }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   // ---- the trend line ----
@@ -126,7 +151,8 @@
       <div class="vp-head">
         <img class="vp-pic" src="${mk.img}" alt="" style="object-position:${mk.pos}">
         <h3 class="vp-q">${esc(mk.q)}</h3>
-      </div>`;
+      </div>
+      <p class="vp-clock" data-clock="${mk.id}">${clockText(mk)}</p>`;
     if (!mine) {
       return `<div class="vp-card" data-id="${mk.id}">${head}
         <p class="vp-count">${fmt(votes(mk.id))} szavazat</p>
@@ -141,17 +167,19 @@
       : dir < 0 ? '<span class="vp-dir down" title="Csökkent az elmúlt héten">▼</span>' : "";
     return `<div class="vp-card voted" data-id="${mk.id}">${head}
       <div class="vp-result">
-        ${spark(mk)}
+        <div>${spark(mk)}${axis(mk)}</div>
         <div class="vp-chance">${arrow}<b>${pct(share(mk.id))}</b> esély az Igenre</div>
       </div>
     </div>`;
   }
 
   function moreCardHtml() {
-    return `<button type="button" class="vp-more" data-open-all>
-      <span class="vp-more-title">Mutasd az összes Vibe Picket</span>
-      <span class="vp-more-cta">${MARKETS.length} kérdés <span aria-hidden="true">→</span></span>
-    </button>`;
+    const done = MARKETS.filter((mk) => state.markets[mk.id].mine).length;
+    return `<div class="vp-card vp-more-card">
+      <div class="vp-head"><h3 class="vp-q">Mutasd az összes Vibe Picket</h3></div>
+      <p class="vp-clock">${MARKETS.length} kérdés · ${done ? `${done} kérdésre szavaztál` : "még egyikre sem szavaztál"}</p>
+      <div class="vp-answers one"><button type="button" class="vp-ans" data-open-all>Megnézem mind <span aria-hidden="true">→</span></button></div>
+    </div>`;
   }
 
   function render() {
@@ -162,6 +190,8 @@
     const card = track.querySelector(`.vp-card[data-id="${id}"]`);
     const mk = MARKETS.find((m) => m.id === id);
     if (card && mk) card.parentElement.innerHTML = cardHtml(mk);
+    const more = track.querySelector(".vp-more-card");
+    if (more) more.parentElement.innerHTML = moreCardHtml();
   }
 
   function vote(id, side) {
@@ -256,6 +286,14 @@
     total();
     setTimeout(liveTick, 4000 + Math.random() * 7000);
   }
+
+  // The countdowns, every few seconds (they show minutes).
+  setInterval(() => {
+    track.querySelectorAll("[data-clock]").forEach((el) => {
+      const mk = MARKETS.find((m) => m.id === el.dataset.clock);
+      if (mk) el.textContent = clockText(mk);
+    });
+  }, 5000);
 
   render();
   total();
