@@ -168,7 +168,7 @@
       <p class="vp-clock" data-clock="${mk.id}">${clockText(mk)}</p>
       <div class="vp-result">
         <div>${spark(mk)}${axis(mk)}</div>
-        <div class="vp-chance">${arrow}<b>${pct(share(mk.id))}</b> esély az Igenre</div>
+        <div class="vp-chance">${arrow}<b>${pct(share(mk.id))}</b> esély az Igenre <small class="vp-mine">(${mine === "yes" ? "igenre" : "nemre"} szavaztál)</small></div>
       </div>
     </div>`;
   }

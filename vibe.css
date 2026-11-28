@@ -94,3 +94,4 @@
 .vp-foot a { color: inherit; }
 .vp-reset { cursor: pointer; border: 0; background: none; padding: 0; color: #2b2b2b; text-decoration: underline; font: inherit; }
 body.vp-lock { overflow: hidden; }
+.vp-mine { font-size: 11px; color: #7a7130; white-space: nowrap; }
