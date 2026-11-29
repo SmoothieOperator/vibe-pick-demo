@@ -18,7 +18,7 @@
     },
     {
       id: "hajok", title: "Legendás hajók és hajózásos sztorik", lead: "Kalózzászló, szupertankerek, a Titanic jegyárai.",
-      img: "img/quiz/titanic.jpg", avg: 52,
+      img: "img/quiz/hajok-cover.jpg", avg: 52,
       qs: [
         { q: "Hány méter hosszú volt a világ valaha épített legnagyobb hajója, a Seawise Giant szupertanker?", img: "img/quiz/seawise.jpg",
           slider: { min: 300, max: 600, step: 10, c: 458, tol: 15, unit: "m" }, expImg: ["img/quiz/seawise-scale.jpg", "img/quiz/prelude.jpg"],
