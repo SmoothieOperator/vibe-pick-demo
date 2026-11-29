@@ -11,6 +11,7 @@
   const QUIZZES = [
     {
       id: "nevek", title: "Fiú vagy lánynév?", lead: "Nyolc ritka magyar utónév. Ráismersz, melyik kié?",
+      img: "img/quiz/nevek.jpg",
       avg: 47,
       qs: [N("Csobánc", true), N("Özséb", true), N("Celesztin", true), N("Aglája", false),
            N("Ráfis", true), N("Nyék", true), N("Szinisa", true), N("Zanót", false)],
