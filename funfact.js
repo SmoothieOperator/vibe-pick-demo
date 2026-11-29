@@ -5,7 +5,7 @@
   const FACTS = [
     {
       icon: "forint",
-      text: "Amikor 1946. augusztus 1-jén bevezették a forintot, egy forint 400 ezer kvadrillió pengőt ért – ez egy 4-es, utána 29 nullával.",
+      text: "Amikor 1946. augusztus 1-jén bevezették a forintot, egy forint 400 ezer kvadrillió pengőt ért: ez egy 4-es és utána 29 nulla. A Guinness-rekordok könyve szerint a magyar hiperinfláció 1946 júliusában volt a valaha mért legmagasabb havi pénzromlás.",
       src: "https://hvg.hu/gazdasag/20080731_forint_szuletesnap_augusztus_1_1946",
       stories: [
         ["Jegybanki szigor és hitelminősítői javítás erősítette a forintot", "szigorubb-jegybanki-uzenetek-es-a-javulo-hitelminositoi-kilatasok-mellett-local-9564027540"],
@@ -14,7 +14,7 @@
     },
     {
       icon: "bag",
-      text: "A „Black Friday” nevet nem a kereskedők, hanem a philadelphiai rendőrök adták az 1960-as évek elején – a hálaadás utáni nap reménytelen dugóira.",
+      text: "A „Black Friday” nevet nem a kereskedők, hanem a philadelphiai rendőrök adták az 1960-as évek elején, a hálaadás utáni nap reménytelen dugóira. Az a magyarázat, hogy a boltok ilyenkor kerülnek nyereségbe („in the black”), csak 1981 körül tűnt fel.",
       src: "https://www.britannica.com/story/why-is-it-called-black-friday",
       stories: [
         ["Apple Watch Series 12: Rekordalacsony áron az új generáció a Black Friday alatt", "rekordalacsony-aron-kaphatok-az-apple-watch-legujabb-modelljei-a-fekete-penteken-eng-12224822"],
@@ -23,7 +23,7 @@
     },
     {
       icon: "crow",
-      text: "A varjak megjegyzik az emberi arcot: egy seattle-i kísérletben évekkel később is rárikácsoltak arra, aki a befogásukkor viselt maszkot hordta.",
+      text: "A varjak felismerik és megjegyzik az emberi arcot. Egy seattle-i kísérletben a kutatók maszkban fogtak be varjakat, és a madarak évekkel később is rárikácsoltak arra, aki ugyanazt a maszkot viselte – azok a varjak is, amelyeket sosem fogtak be.",
       src: "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces",
       stories: [
         ["Kaposvár fészekrombolással űzné el a varjakat a városból", "feszekleveressel-probaljak-eluzni-a-varjakat-kaposvaron-local-9564066781"],
@@ -31,7 +31,7 @@
     },
     {
       icon: "bolt",
-      text: "Jedlik Ányos már 1827–28 körül megépítette az egyik első elektromotort, a „villamdelejes forgonyt” – csak évtizedekkel később tette közzé.",
+      text: "Jedlik Ányos már 1827–28 körül megépítette az egyik első elektromotort, a „villamdelejes forgonyt”, amelyben a mai egyenáramú motorok mindhárom fő része megvolt. Csak évtizedekkel később tette közzé, így az elsőségéről máig vita van.",
       src: "https://www.sztnh.gov.hu/en/print/2767",
       stories: [
         ["Hétfőn lejár a határidő: le kell cserélni a plug-in hibridek zöld rendszámát", "november-vegeig-kotelezo-a-plug-in-hibridek-zold-rendszamanak-csereje-hun-285173"],
@@ -40,7 +40,7 @@
     },
     {
       icon: "tv",
-      text: "A BBC rendszeres tévéadása 1936. november 2-án indult Londonban – a nyitónapon pénzfeldobás döntötte el, melyik technika sugározza elsőként a műsort.",
+      text: "A BBC rendszeres tévéadása 1936. november 2-án indult a londoni Alexandra Palace-ból. Két rivális technika váltotta egymást, és a nyitónapon pénzfeldobás döntötte el, melyik sugározza elsőként a műsort – a Baird-rendszer nyert.",
       src: "https://en.wikipedia.org/wiki/First_day_of_BBC_television",
       stories: [
         ["Brit terv: A Netflix- és Disney+-előfizetőknek is fizetniük kellene a BBC-díjat", "brit-terv-a-netflix-es-disney-elofizetoknek-is-fizetniuk-kellene-a-bbc-dijat-eng-12230241"],
@@ -49,7 +49,7 @@
     },
     {
       icon: "music",
-      text: "Amikor egy kedvenc zenénk libabőrös pillanatához érünk, az agy dopamint szabadít fel – sőt már a várakozás közben is, csak egy másik agyterületen.",
+      text: "Amikor egy kedvenc zenénk libabőrös pillanatához érünk, az agy dopamint szabadít fel. Egy 2011-es kanadai kutatás szerint ez már a várakozás közben is megtörténik, csak egy másik agyterületen.",
       src: "https://www.mcgill.ca/channels/node/11057",
       stories: [
         ["Rohamtempó a Megasztárban: öt kieső után megvan a négy döntős", "megvannak-a-megasztar-dontosei-oten-bucsuztak-az-elso-elo-show-vegen-local-9563958712"],
@@ -57,7 +57,7 @@
     },
     {
       icon: "tree",
-      text: "Hogy ki állította az első karácsonyfát Magyarországon, máig vitatott: Brunszvik Teréz, József nádor felesége vagy egy pesti nemesasszony – valamikor 1819 és 1828 között.",
+      text: "Hogy ki állította az első karácsonyfát Magyarországon, máig vitatott. Legtöbbször Brunszvik Teréz neve és az 1824-es év kerül elő, de a források József nádor feleségét és egy pesti nemesasszonyt is említik, valamikor 1819 és 1828 között.",
       src: "https://index.hu/tudomany/tortenelem/2012/12/24/honnan_jott_a_karacsonyfa",
       stories: [
         ["„Karácsonytalanították” az Operaházat: elmarad a fenyőállítás és több ünnepi darab", "karacsonytalanitottak-az-operahazat-elmarad-a-fenyoallitas-es-tobb-unnepi-darab-local-9564020558"],
@@ -84,7 +84,7 @@
     <div class="ff-card" role="button" tabindex="0" aria-pressed="false" aria-label="Érdekesség ${i + 1}, fordítsd meg a kapcsolódó hírekért">
       <div class="ff-face ff-front">
         ${icon(f.icon)}
-        <p class="ff-text">${esc(f.text)}</p>
+        <p class="ff-text"><b>Tudtad?</b> ${esc(f.text)}</p>
         <a class="ff-src" href="${f.src}" target="_blank" rel="noopener">forrás</a>
       </div>
       <div class="ff-face ff-back" aria-hidden="true">

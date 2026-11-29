@@ -1,20 +1,20 @@
 /* Napi Funfact - demo. Small, quiet cards that turn over. */
 .ff-section[hidden] { display: none; }
 
-.ff-item { flex-shrink: 0; width: 72%; perspective: 900px; }
-@media (min-width: 640px) { .ff-item { width: 38%; } }
-@media (min-width: 1024px) { .ff-item { width: 26%; } }
-@media (min-width: 1280px) { .ff-item { width: 20%; } }
+.ff-item { flex-shrink: 0; width: 82%; perspective: 1000px; }
+@media (min-width: 640px) { .ff-item { width: 46%; } }
+@media (min-width: 1024px) { .ff-item { width: 31%; } }
+@media (min-width: 1280px) { .ff-item { width: 24%; } }
 
 /* both faces share one grid cell, so the card is as tall as the taller face */
-.ff-card { display: grid; height: 100%; min-height: 190px; cursor: pointer; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .7, .3, 1); border-radius: 10px; outline: none; }
+.ff-card { display: grid; height: 100%; min-height: 0; cursor: pointer; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .7, .3, 1); border-radius: 10px; outline: none; }
 .ff-card.is-flipped { transform: rotateY(180deg); }
 .ff-card:focus-visible { box-shadow: 0 0 0 2px var(--vp-text); }
 .ff-face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; padding: 14px 14px 22px; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
 .ff-front { gap: 10px; background: var(--vp-y); }
 .ff-icon { width: 44px; height: 44px; margin-left: -3px; flex: none; color: var(--vp-text); }
-.ff-text { margin: 0; font: 500 16px/1.35 var(--font-heading); color: var(--vp-text); text-wrap: pretty; }
+.ff-text { margin: 0; font: 400 15px/1.45 var(--font-heading); color: var(--vp-text); text-wrap: pretty; }
 .ff-src { position: absolute; right: 12px; bottom: 7px; font: 10.5px/1 var(--font-body); letter-spacing: .02em; color: #6f6620; text-decoration: none; }
 .ff-src:hover { color: var(--vp-text); text-decoration: underline; text-underline-offset: 2px; }
 
@@ -26,3 +26,4 @@
 .ff-stories li + li { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .14); }
 
 @media (prefers-reduced-motion: reduce) { .ff-card { transition: none; } }
+.ff-text b { font-weight: 600; }
