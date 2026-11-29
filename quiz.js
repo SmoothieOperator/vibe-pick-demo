@@ -277,6 +277,13 @@
     card.querySelector(".qz-slider-val").textContent = sliderVal(q.slider, g.sliderVal);
   });
 
+  // While a slider is being dragged the row stays put (touch screens would
+  // otherwise take a sideways drag for a swipe to the next card).
+  const hold = (on) => track.classList.toggle("qz-hold", on);
+  track.addEventListener("pointerdown", (e) => { if (e.target.type === "range") hold(true); });
+  track.addEventListener("touchstart", (e) => { if (e.target.type === "range") { hold(true); e.stopPropagation(); } }, { passive: true });
+  ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach((t) => document.addEventListener(t, () => hold(false), { passive: true }));
+
   // ---- all quizzes ----
   const sheet = document.getElementById("qz-all");
   function openAll() {

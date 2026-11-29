@@ -48,7 +48,14 @@
 
 .qz-slider { display: grid; gap: 8px; }
 .qz-slider-val { justify-self: center; font: 500 28px/1.1 var(--font-heading); color: var(--vp-text); font-variant-numeric: tabular-nums; }
-.qz-slider input { width: 100%; accent-color: var(--vp-text); height: 22px; }
+/* The slider owns horizontal drags: the row must not scroll from it. */
+.qz-slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; margin: 0; background: transparent; touch-action: none; cursor: pointer; }
+.qz-slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgba(43, 43, 43, .18); }
+.qz-slider input::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(43, 43, 43, .18); }
+.qz-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--vp-text); border: 3px solid var(--vp-y-pale); box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.qz-slider input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--vp-text); border: 3px solid var(--vp-y-pale); }
+.qz-slider input:disabled { cursor: default; opacity: .7; }
+#qz-track.qz-hold { overflow-x: hidden; scroll-snap-type: none; }
 .qz-slider-ends { display: flex; justify-content: space-between; margin-top: -4px; font-size: 11.5px; color: #5f5718; font-variant-numeric: tabular-nums; }
 
 .qz-feedback { display: grid; gap: 6px; padding: 12px; border-radius: 7px; background: #fff; border-left: 3px solid #2f8a3e; animation: vp-in .25s ease-out; }
