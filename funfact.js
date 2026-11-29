@@ -4,6 +4,7 @@
   const S = "https://postnews.hu/story/";
   const FACTS = [
     {
+      icon: "forint",
       text: "Amikor 1946. augusztus 1-jén bevezették a forintot, egy forint 400 ezer kvadrillió pengőt ért – ez egy 4-es, utána 29 nullával.",
       src: "https://hvg.hu/gazdasag/20080731_forint_szuletesnap_augusztus_1_1946",
       stories: [
@@ -12,6 +13,7 @@
       ],
     },
     {
+      icon: "bag",
       text: "A „Black Friday” nevet nem a kereskedők, hanem a philadelphiai rendőrök adták az 1960-as évek elején – a hálaadás utáni nap reménytelen dugóira.",
       src: "https://www.britannica.com/story/why-is-it-called-black-friday",
       stories: [
@@ -20,6 +22,7 @@
       ],
     },
     {
+      icon: "crow",
       text: "A varjak megjegyzik az emberi arcot: egy seattle-i kísérletben évekkel később is rárikácsoltak arra, aki a befogásukkor viselt maszkot hordta.",
       src: "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces",
       stories: [
@@ -27,6 +30,7 @@
       ],
     },
     {
+      icon: "bolt",
       text: "Jedlik Ányos már 1827–28 körül megépítette az egyik első elektromotort, a „villamdelejes forgonyt” – csak évtizedekkel később tette közzé.",
       src: "https://www.sztnh.gov.hu/en/print/2767",
       stories: [
@@ -35,6 +39,7 @@
       ],
     },
     {
+      icon: "tv",
       text: "A BBC rendszeres tévéadása 1936. november 2-án indult Londonban – a nyitónapon pénzfeldobás döntötte el, melyik technika sugározza elsőként a műsort.",
       src: "https://en.wikipedia.org/wiki/First_day_of_BBC_television",
       stories: [
@@ -43,6 +48,7 @@
       ],
     },
     {
+      icon: "music",
       text: "Amikor egy kedvenc zenénk libabőrös pillanatához érünk, az agy dopamint szabadít fel – sőt már a várakozás közben is, csak egy másik agyterületen.",
       src: "https://www.mcgill.ca/channels/node/11057",
       stories: [
@@ -50,6 +56,7 @@
       ],
     },
     {
+      icon: "tree",
       text: "Hogy ki állította az első karácsonyfát Magyarországon, máig vitatott: Brunszvik Teréz, József nádor felesége vagy egy pesti nemesasszony – valamikor 1819 és 1828 között.",
       src: "https://index.hu/tudomany/tortenelem/2012/12/24/honnan_jott_a_karacsonyfa",
       stories: [
@@ -59,6 +66,16 @@
     },
   ];
 
+  const ICONS = {
+    forint: '<circle cx="24" cy="27" r="14"/><circle cx="24" cy="27" r="10"/><text x="24" y="31.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none" font-family="Georgia, serif">Ft</text><path d="M24 4v4M12 7l2 3.5M36 7l-2 3.5M5 16l3.5 1.5M43 16l-3.5 1.5"/>',
+    bag: '<rect x="11" y="17" width="26" height="25" rx="2"/><path d="M18 17v-3a6 6 0 0 1 12 0v3"/><path d="M11 24h26v5H11z" fill="currentColor"/><path d="M6 10l3 2.5M42 10l-3 2.5M24 3v3"/>',
+    crow: '<path d="M4 36l11-7c3-7 11-10 16-9 2-4 6-5.5 9.5-3.5l5.5 1.5-5.5 2c-.5 6-5.5 11-12.5 12.5l-10 .5z" fill="currentColor"/><circle cx="38.6" cy="17.8" r="1.2" fill="#fcf07f" stroke="none"/><path d="M24 33l-1 8M28 32.5l1 8.5M15 41.5h20"/>',
+    bolt: '<path d="M27 7L14 27h9l-3 15 14-23h-9z" fill="currentColor"/><path d="M8 14l4 2M40 14l-4 2M6 26h4M42 26h-4M10 37l3-2M38 37l-3-2"/>',
+    tv: '<rect x="7" y="15" width="34" height="23" rx="4"/><rect x="11" y="19" width="20" height="15" rx="3" fill="currentColor"/><circle cx="36" cy="22" r="1.8"/><circle cx="36" cy="29" r="1.8"/><path d="M24 15l-7-9M24 15l7-9M12 38l-2 4M36 38l2 4"/>',
+    music: '<path d="M19 33V12l18-4v21"/><path d="M19 12l18-4v5l-18 4z" fill="currentColor"/><ellipse cx="15" cy="34" rx="4.5" ry="3.5" fill="currentColor"/><ellipse cx="33" cy="30" rx="4.5" ry="3.5" fill="currentColor"/><path d="M6 14l3 2M43 20l-3 1M42 38l-3-1"/>',
+    tree: '<path d="M24 11l-9 11h5l-8 10h24l-8-10h5z"/><rect x="21" y="32" width="6" height="7" fill="currentColor"/><path d="M24 4l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="currentColor"/><path d="M14 6l2 2M34 6l-2 2M10 42h28"/>',
+  };
+  const icon = (k) => `<svg class="ff-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const track = document.getElementById("ff-track");
   if (!track) return;
@@ -66,6 +83,7 @@
   track.innerHTML = FACTS.map((f, i) => `<li class="ff-item">
     <div class="ff-card" role="button" tabindex="0" aria-pressed="false" aria-label="Érdekesség ${i + 1}, fordítsd meg a kapcsolódó hírekért">
       <div class="ff-face ff-front">
+        ${icon(f.icon)}
         <p class="ff-text">${esc(f.text)}</p>
         <a class="ff-src" href="${f.src}" target="_blank" rel="noopener">forrás</a>
       </div>
