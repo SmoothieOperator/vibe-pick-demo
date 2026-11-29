@@ -336,17 +336,19 @@
   track.addEventListener("scroll", syncArrows, { passive: true });
 
   // ---- demo switch: Szavazás / Quiz, in the same slot under Legfrissebb ----
-  const sections = { vibe: document.getElementById("vibe-pick"), quiz: document.getElementById("pn-quiz") };
+  const sections = { vibe: document.getElementById("vibe-pick"), quiz: document.getElementById("pn-quiz"), funfact: document.getElementById("pn-funfact") };
   const switches = document.querySelectorAll("[data-demo]");
   function setDemo(which, scroll) {
     Object.entries(sections).forEach(([k, el]) => { if (el) el.hidden = k !== which; });
     switches.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.demo === which)));
-    history.replaceState(null, "", which === "quiz" ? "#quiz" : location.pathname + location.search);
+    history.replaceState(null, "", which === "vibe" ? location.pathname + location.search : "#" + which);
     if (which === "quiz") syncArrows();
+    window.dispatchEvent(new CustomEvent("demo:shown", { detail: which }));
     if (scroll) sections[which]?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
   }
   switches.forEach((b) => b.addEventListener("click", () => setDemo(b.dataset.demo, true)));
 
   render();
-  setDemo(location.hash === "#quiz" ? "quiz" : "vibe", location.hash === "#quiz");
+  const fromHash = location.hash.slice(1);
+  setDemo(sections[fromHash] ? fromHash : "vibe", !!sections[fromHash] && fromHash !== "vibe");
 })();
