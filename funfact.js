@@ -85,11 +85,11 @@
       <div class="ff-face ff-front">
         ${icon(f.icon)}
         <p class="ff-text"><b>Tudtad?</b> ${esc(f.text)}</p>
-        <a class="ff-src" href="${f.src}" target="_blank" rel="noopener">forrás</a>
+        <a class="ff-src" href="${f.src}">forrás</a>
       </div>
       <div class="ff-face ff-back" aria-hidden="true">
         <p class="ff-label">Ehhez a hírhez kapcsolódik</p>
-        <ul class="ff-stories">${f.stories.map(([t, slug]) => `<li><a href="${S}${slug}" target="_blank" rel="noopener" tabindex="-1">${esc(t)}</a></li>`).join("")}</ul>
+        <ul class="ff-stories">${f.stories.map(([t, slug]) => `<li><a href="${S}${slug}" tabindex="-1">${esc(t)}</a></li>`).join("")}</ul>
       </div>
     </div>
   </li>`).join("");
