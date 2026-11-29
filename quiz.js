@@ -99,7 +99,7 @@
       ${qz.img ? `<img class="qz-img" src="${qz.img}" alt="">` : `<div class="qz-typo" aria-hidden="true">${qz.qs.slice(0, 4).map((x) => esc(x.name)).join(" · ")}…</div>`}
       <h3 class="qz-title">${esc(qz.title)}</h3>
       <p class="qz-lead">${esc(qz.lead)}</p>
-      <p class="vp-count">${qz.qs.length} kérdés · ${PER_RIGHT} pont minden helyes válaszért${done ? ` · <b>legutóbb: ${done.score} pont</b>` : ""}</p>
+      <p class="vp-count">${qz.qs.length} kérdés${done ? ` · <b>legutóbb: ${done.score} pont</b>` : ""}</p>
       <div class="vp-answers one"><button type="button" class="vp-ans qz-cta" data-start>${done ? "Újra játszom" : "Indulhat a kvíz"} <span aria-hidden="true">→</span></button></div>
     </article>`;
   }
